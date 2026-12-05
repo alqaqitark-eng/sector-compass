@@ -39,8 +39,8 @@ cp .env.example .env          # add your Coingecko key; without one it runs slow
 python3 -m http.server -d web 8080   # open http://localhost:8080
 ```
 Python 3.9+ and nothing else (standard library). The web app is plain HTML/CSS/JS with no build step.
-With a key the run takes about 30 seconds; without one it takes several minutes because the public API allows few calls per minute.
-A GitHub Actions workflow (`.github/workflows/daily.yml`) refreshes the snapshot daily; add `COINGECKO_API_KEY` as a repository secret.
+Without a key a full run takes about 10 minutes (the public API allows few calls per minute; responses are cached in `.cache/` for 6 hours). With a key the pause between calls drops to 0.25 s.
+A GitHub Actions workflow (`.github/workflows/daily.yml`, untested until the repo is pushed) refreshes the snapshot daily; add `COINGECKO_API_KEY` as a repository secret.
 
 ## Files
 ```
