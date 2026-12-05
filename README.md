@@ -24,7 +24,7 @@ Built for **Long Tail** (Coingecko API x Superteam), track **Analytics, Data & M
 2. Read **Today's read**: five sentences, each filled from a number on the page, each with a one-line *why it matters*.
 3. Look at the **Signal board**: six sectors × five signals (rotation, momentum, breadth, narrative, concentration), +1/0/−1, summed into a score. Hover a header for the rule.
 4. The **Relative rotation** chart shows which sectors lead, weaken, lag or improve against the Solana benchmark, with 30-day tails.
-5. Run it yourself: `make test` (offline, 18 tests) and `make build && make serve` (works without a key).
+5. Run it yourself: `make test` (offline, 21 tests) and `make build && make serve` (works without a key).
 
 ## The problem
 Sector dashboards show one number per sector: market cap and a percentage change. That hides the three things people actually need before they act on a "sector is pumping" headline:
@@ -101,7 +101,7 @@ Before any number is computed, the pipeline removes tokens in Coingecko categori
 ## Run it
 ```bash
 git clone https://github.com/alqaqitark-eng/sector-compass && cd sector-compass
-make test                    # 18 offline tests, no network, no key
+make test                    # 21 offline tests, no network, no key
 cp .env.example .env         # optional: add a Coingecko key, then: set -a; . ./.env; set +a
 make build                   # writes docs/data/{latest.json,note.json,report.md,history.json}
 make serve                   # http://localhost:8080
