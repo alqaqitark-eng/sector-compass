@@ -1,8 +1,8 @@
 # Solana Sector Compass report
 
-Snapshot: 2026-12-05T20:33:41+00:00 | view: Solana-only tokens (single listed platform) | data: Coingecko API
+Snapshot: 2026-12-05T20:37:18+00:00 | view: Solana-only tokens (single listed platform) | data: Coingecko API
 
-- 143 Solana-only tokens in six sectors, worth $2.8B. The set moved -13.2% in 7 days and -29.1% in 30 days; SOL moved -20.1% in 7 days.
+- 130 Solana-only tokens in six sectors, worth $1.6B. The set moved -16.5% in 7 days and -34.6% in 30 days; SOL moved -20.1% in 7 days.
 - Relative rotation against the Solana benchmark: improving: AI & agents, Infrastructure, Social & creators; weakening: Payments, Gaming; lagging: DePIN.  
   _Why it matters: Relative rotation catches turns early: 'Improving' sectors are still behind but closing the gap._
 - Over 30 days Payments gained the most share (+13.26 pts, index -1.8%) and DePIN lost the most (-12.76 pts, index -33.4%).  
@@ -17,11 +17,11 @@ Snapshot: 2026-12-05T20:33:41+00:00 | view: Solana-only tokens (single listed pl
 
 | Sector | Share | 30d share shift | Index 30d | Quadrant | Above 20d avg | Eff. tokens | Score |
 |---|---|---|---|---|---|---|---|
-| DePIN | 15.4% | -12.76 pts | -33.4% | Lagging | 14% | 3.6 | -4 |
-| Payments | 10.1% | +13.26 pts | -1.8% | Weakening | 25% | 2.9 | +1 |
-| AI & agents | 9.9% | -10.97 pts | -37.0% | Improving | 38% | 2.3 | -1 |
-| Infrastructure | 5.7% | -4.06 pts | -31.3% | Improving | 12% | 3.6 | -2 |
-| Gaming | 3.4% | +1.97 pts | +4.1% | Weakening | 29% | 2.9 | +1 |
-| Social & creators | 2.2% | +6.02 pts | -32.1% | Improving | 33% | 1.1 | +2 |
+| DePIN | 27.2% | -12.76 pts | -33.4% | Lagging | 14% | 3.6 | -4 |
+| Payments | 17.8% | +13.26 pts | -1.8% | Weakening | 25% | 2.9 | +1 |
+| AI & agents | 17.4% | -10.97 pts | -37.0% | Improving | 38% | 2.3 | -1 |
+| Infrastructure | 10.1% | -4.06 pts | -31.3% | Improving | 12% | 3.6 | -2 |
+| Gaming | 6.0% | +1.97 pts | +4.1% | Weakening | 29% | 2.9 | +1 |
+| Social & creators | 3.9% | +6.02 pts | -32.1% | Improving | 33% | 1.1 | +2 |
 
 Method: shares use market caps from /coins/markets; history uses /coins/{id}/market_chart for the top constituents of each sector (chain-linked, base 100). Not financial advice. Data provided by CoinGecko.
