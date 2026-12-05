@@ -96,7 +96,7 @@ Coingecko attribution ("Data provided by CoinGecko") is in the page footer and i
 - **Wallet check.** Paste an address or connect a wallet (`window.solana.connect()`, Phantom-compatible). The page calls Solana JSON-RPC `getTokenAccountsByOwner` for SPL Token and Token-2022, matches mints to the snapshot and shows the wallet's sector mix, priced with Coingecko data. Read-only: no signature, no transaction, no backend. A custom RPC URL can be set because the public endpoint rate-limits browsers.
 
 ## Scope: what is left out on purpose
-Before any number is computed, the pipeline removes tokens in Coingecko categories for interest/yield and lending, liquid staking, tokenized stocks, funds, treasuries and credit, wagering and prediction markets, leveraged derivatives, insurance, meme tokens and meme launchpads (`EXCLUDED` and `EXCLUDED_IDS` in `compass/config.py`). SOL, wrapped SOL and stablecoins are not sectors. The app tracks productive sectors; it has no trading, lending or yield features.
+Before any number is computed, the pipeline removes tokens in Coingecko categories for interest/yield and lending, liquid staking, tokenized stocks, funds, treasuries and credit, wagering and prediction markets, leveraged derivatives, insurance, meme tokens and meme launchpads (`EXCLUDED` and `EXCLUDED_IDS` in `compass/config.py`). A second name screen (`EXCLUDED_PATTERNS`) catches receipts Coingecko has not categorised yet: staked and restaked SOL, perp-LP and lending receipts, yield-strategy tokens, prize-savings, and bridged or wrapped copies of other chains' assets, which are not Solana projects. SOL, wrapped SOL and stablecoins are not sectors. The app tracks productive sectors; it has no trading, lending or yield features.
 
 ## Run it
 ```bash

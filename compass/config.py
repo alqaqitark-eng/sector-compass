@@ -40,7 +40,14 @@ EXCLUDED = [
     "us-treasury-backed-stablecoin", "trading-card-rwa-platform",
 ]
 # Individual tokens removed after manual review (meme launchpad token; lending / yield-staking models).
-EXCLUDED_IDS = {"pump-fun", "credible-finance", "access-protocol"}
+EXCLUDED_IDS = {"pump-fun", "credible-finance", "access-protocol", "solayer"}  # solayer: restaking
+# Name / id screen for tokens Coingecko has not categorised yet: staking and yield receipts,
+# perp-LP and lending receipts, prize-savings, and bridged / wrapped copies of other chains' assets
+# (not Solana projects). Applied to "id + name", case-insensitive.
+EXCLUDED_PATTERNS = [
+    r"stak(ed|ing)", r"yield", r"perp", r"\blend", r"\bborrow", r"\bprize\b", r"liquidity[- ]provider",
+    r"strategy[- ]token", r"\bbridged\b", r"\bwrapped\b", r"sollet",
+]
 STABLE_CATEGORY = "stablecoins"
 BASE_IDS = {"solana", "wrapped-solana"}
 ECOSYSTEM_CATEGORY = "solana-ecosystem"

@@ -1,5 +1,5 @@
 """Collect Coingecko data, compute the snapshot, write docs/data/*. Entry point: python -m compass.build"""
-import json, os, sys, tempfile
+import json, os, re, sys, tempfile
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -63,6 +63,8 @@ def select_universe(raw, s):
     eco = [c for c in raw["ecosystem"] if c["id"] in mint and (c.get("market_cap") or 0) > 0]
     eco_ids = {c["id"] for c in eco}
     removed = {i for ids in raw["excluded"].values() for i in ids} & eco_ids
+    screen = re.compile("|".join(config.EXCLUDED_PATTERNS), re.I)
+    removed |= {c["id"] for c in eco if screen.search(c["id"].replace("-", " ") + " " + (c.get("name") or ""))}
     stable = set(raw["stable"]) & eco_ids
     multichain = {i for i in eco_ids if chains[i] > 1}
     universe = [c for c in eco if c["id"] not in removed | stable | config.BASE_IDS | config.EXCLUDED_IDS
