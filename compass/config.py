@@ -55,6 +55,7 @@ class Settings:
     solana_only: bool = field(default_factory=lambda: os.environ.get("SOLANA_ONLY", "1") != "0")
     history_days: int = field(default_factory=lambda: int(os.environ.get("HISTORY_DAYS", "120")))
     constituents_per_sector: int = field(default_factory=lambda: int(os.environ.get("CONSTITUENTS", "8")))
+    budget: int = field(default_factory=lambda: int(os.environ.get("CG_BUDGET", "0")))  # seconds, 0 = no limit
 
     @property
     def pause(self) -> float:

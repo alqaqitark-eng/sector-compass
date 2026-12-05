@@ -74,7 +74,7 @@ flowchart LR
   GA[GitHub Actions<br/>daily cron] -. runs .-> B
 ```
 
-- **Static first.** The site is plain HTML/CSS/JS in `docs/` with no build step; GitHub Pages serves it, and a daily GitHub Actions job refreshes `docs/data`.
+- **Static first.** The site is plain HTML/CSS/JS in `docs/` with no build step; GitHub Pages serves it. `docs/data` is refreshed daily by `scripts/refresh.sh` on an always-on host and by a GitHub Actions job (used when a key is set; on the keyless API shared runners are often rate-limited, so the job stops after a 20-minute budget and keeps the last good snapshot rather than publishing partial data). The page shows the snapshot age, so a stale read is never shown as fresh.
 - **Failure-safe.** Outputs are written atomically. If a required source fails the previous snapshot stays live; optional sources (categories, trending, single charts) degrade to `n/a` and are listed in `sources` on the page.
 - **Polite to the API.** Responses are cached on disk (6 h), calls are paced (0.25 s with a key, 6 s without), and 429/5xx are retried with exponential backoff.
 
@@ -106,7 +106,7 @@ cp .env.example .env         # optional: add a Coingecko key, then: set -a; . ./
 make build                   # writes docs/data/{latest.json,note.json,report.md,history.json}
 make serve                   # http://localhost:8080
 ```
-Python 3.9+ standard library only. Without a key a cold build takes roughly 15 minutes because of public-API pacing; cached rebuilds take seconds. With a key, set `CG_PAUSE` lower if your plan allows.
+Python 3.9+ standard library only. Without a key a cold build takes roughly 15 minutes because of public-API pacing; cached rebuilds take seconds. With a key, set `CG_PAUSE` lower if your plan allows. `CG_BUDGET=<seconds>` caps total run time; `scripts/refresh.sh` pulls, builds, tests and pushes only on success.
 
 ## Project layout
 ```
@@ -117,6 +117,7 @@ compass/metrics.py   pure metric functions (aggregate, chain index, RRG, breadth
 compass/report.py    daily read + Markdown report
 docs/                static site served by GitHub Pages (+ docs/data snapshot)
 tests/               unittest suite with synthetic Coingecko-shaped fixtures
+scripts/refresh.sh   daily refresh: build → test → push only if green
 .github/workflows/   ci.yml (tests, JS check, schema) · daily.yml (refresh snapshot)
 ```
 

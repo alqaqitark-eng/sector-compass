@@ -8,20 +8,28 @@ concurrency: { group: snapshot, cancel-in-progress: false }
 jobs:
   snapshot:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - name: Build snapshot
+        id: build
         env:
           COINGECKO_API_KEY: ${{ secrets.COINGECKO_API_KEY }}
           COINGECKO_PLAN: ${{ vars.COINGECKO_PLAN || 'demo' }}
-        run: python -m compass.build
-      - name: Commit data
+          # Shared runner IPs are often rate-limited on the keyless API: stop after 20 min
+          # and keep the last good snapshot instead of hanging or publishing partial data.
+          CG_BUDGET: "1200"
         run: |
+          if python -m compass.build; then echo "ok=1" >> "$GITHUB_OUTPUT";
+          else echo "::warning::Coingecko unavailable from this runner; last good snapshot kept"; fi
+      - name: Validate and commit
+        if: steps.build.outputs.ok == '1'
+        run: |
+          python -m unittest discover -s tests -t . -q
           git config user.name "sector-compass-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add docs/data
           git diff --cached --quiet || git commit -m "data: snapshot $(date -u +%F)"
-          git push
+          git pull --rebase -q && git push

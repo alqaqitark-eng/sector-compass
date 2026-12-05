@@ -15,6 +15,13 @@ class Client:
         self._sleep = sleep
         self.calls = 0          # network calls made
         self.cache_hits = 0
+        self.retries = 0
+        budget = getattr(settings, "budget", 0) or 0
+        self.deadline = time.monotonic() + budget if budget else None   # hard stop for CI runners
+
+    def _check_budget(self, path):
+        if self.deadline is not None and time.monotonic() > self.deadline:
+            raise ApiError(f"time budget exhausted before {path}")
 
     def url(self, path, params=None):
         q = "?" + urllib.parse.urlencode(params) if params else ""
@@ -28,6 +35,7 @@ class Client:
             return json.loads(cf.read_text())
         wait, last = 20, None
         for _ in range(tries):
+            self._check_budget(path)
             req = urllib.request.Request(url, headers={"accept": "application/json",
                                                        "user-agent": "sector-compass/1.0", **self.s.headers})
             try:
@@ -42,8 +50,11 @@ class Client:
             except urllib.error.HTTPError as e:
                 last = f"HTTP {e.code}"
                 if e.code in (429, 500, 502, 503, 504):
-                    print(f"  {last} on {path}; retry in {wait}s", file=sys.stderr)
-                    self._sleep(wait); wait = min(wait * 2, 120); continue
+                    ra = (e.headers or {}).get("Retry-After") if hasattr(e, "headers") else None
+                    pause = int(ra) if ra and str(ra).isdigit() else wait
+                    print(f"  {last} on {path}; retry in {pause}s", file=sys.stderr)
+                    self.retries += 1
+                    self._sleep(pause); wait = min(wait * 2, 120); continue
                 raise ApiError(f"{last} on {path}") from e
             except (urllib.error.URLError, TimeoutError) as e:
                 last = str(e); self._sleep(wait)
