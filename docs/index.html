@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Solana Sector Compass: sector rotation on Solana, powered by Coingecko API</title>
+<meta name="description" content="Which Solana sectors are gaining share, which are turning, and is the move broad or one token? Daily sector rotation, momentum, breadth and narrative signals built on Coingecko API data.">
+<meta property="og:title" content="Solana Sector Compass">
+<meta property="og:description" content="Sector rotation, momentum, breadth and narrative signals for Solana, built on Coingecko API.">
+<meta property="og:image" content="og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%2314f195'/%3E%3Cpath d='M16 6l4 10-4 10-4-10z' fill='%230b0e13'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css?v=101">
+</head>
+<body>
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="#"><span class="logo"></span>Sector Compass <em>Solana</em></a>
+    <nav>
+      <a href="#signals">Signals</a><a href="#rotation">Rotation</a><a href="#trend">Trend</a><a href="#health">Breadth</a><a href="#wallet">Wallet</a><a href="#method">Method</a>
+    </nav>
+    <span id="fresh" class="pill">loading…</span>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div>
+      <p class="kicker">Daily · Coingecko API · Solana-only tokens</p>
+      <h1>Where is money rotating on Solana, and is the move real?</h1>
+      <p class="lede">Six sectors of productive Solana projects. For each: share of the market, relative rotation against the Solana benchmark, breadth, all-chain narrative comparison and concentration, every number traceable to a Coingecko endpoint.</p>
+    </div>
+    <div class="kpis" id="kpis"></div>
+  </section>
+
+  <section class="card" id="note">
+    <div class="head"><h2>Today's read</h2><a class="ghostlink" href="data/report.md" target="_blank" rel="noopener">Markdown report ↗</a></div>
+    <ol id="note-body" class="note"></ol>
+  </section>
+
+  <section class="card" id="signals">
+    <div class="head"><h2>Signal board</h2><span class="hint">green +1 · grey 0 · red −1 · hover a column for why it matters</span></div>
+    <div class="tablewrap"><table id="board"></table></div>
+  </section>
+
+  <div class="grid2">
+    <section class="card" id="rotation">
+      <div class="head"><h2>Relative rotation</h2><span class="hint">vs Solana benchmark · tails = last 30 days</span></div>
+      <div id="rrg" class="chart"></div>
+      <p class="why"><b>Why it matters.</b> Right = outperforming, up = gaining momentum. Sectors usually rotate clockwise: Improving → Leading → Weakening → Lagging. An Improving sector is still behind but turning.</p>
+    </section>
+    <section class="card" id="share">
+      <div class="head"><h2>Share of the tracked set</h2><span class="hint">now vs 7 and 30 days ago</span></div>
+      <div id="shares"></div>
+      <p class="why"><b>Why it matters.</b> Share removes the market-wide move. A sector that falls less than the rest is gaining share, which is what rotation means.</p>
+    </section>
+  </div>
+
+  <section class="card" id="trend">
+    <div class="head"><h2>Sector trend</h2>
+      <div class="tabs" id="trend-tabs"><button data-k="index" class="on">Index (base 100)</button><button data-k="share">Share of benchmark</button></div>
+    </div>
+    <div id="lines" class="chart"></div>
+    <div id="legend" class="legend"></div>
+    <p class="why"><b>How it is built.</b> Chain-linked market-cap index of each sector's largest constituents from <code>/coins/{id}/market_chart</code>. Each day's return uses only tokens present on both days, so new listings do not create jumps.</p>
+  </section>
+
+  <section class="card" id="health">
+    <div class="head"><h2>Breadth, concentration and narrative</h2><span class="hint">is the move broad, and is it Solana-specific?</span></div>
+    <div class="tablewrap"><table id="care"></table></div>
+  </section>
+
+  <section class="card" id="tops">
+    <div class="head"><h2>Largest tokens per sector</h2><span class="hint">mint addresses link to Solscan</span></div>
+    <div id="top-body" class="cards"></div>
+  </section>
+
+  <section class="card" id="wallet">
+    <div class="head"><h2>Check a wallet's sector mix</h2><span class="hint">read-only · runs in your browser</span></div>
+    <p class="muted">Paste a Solana address or connect a wallet. The page reads SPL Token and Token-2022 accounts over Solana JSON-RPC (<code>getTokenAccountsByOwner</code>), matches mints to the snapshot and prices them with Coingecko prices. Nothing is signed or sent to a server.</p>
+    <div class="row">
+      <input id="addr" placeholder="Solana address" spellcheck="false" aria-label="Solana address">
+      <button id="go">Analyse</button>
+      <button id="connect" class="ghost">Connect wallet</button>
+    </div>
+    <details><summary>RPC endpoint</summary><input id="rpc" value="https://api.mainnet-beta.solana.com" spellcheck="false" aria-label="RPC URL"><p class="muted">The public endpoint rate-limits browsers. Paste your own RPC URL if it answers 403 or 429.</p></details>
+    <div id="wallet-out"></div>
+  </section>
+
+  <section class="card" id="method">
+    <div class="head"><h2>Method and sources</h2><span class="hint" id="apiinfo"></span></div>
+    <div class="grid2 tight">
+      <ul class="muted">
+        <li><b>Universe.</b> Tokens in <code>solana-ecosystem</code> (<code>/coins/markets</code>) whose only platform in <code>/coins/list?include_platform=true</code> is Solana. Multi-chain tokens keep most supply elsewhere, so their global cap would overstate Solana.</li>
+        <li><b>Sectors.</b> Coingecko categories mapped to six sectors; a token can be in more than one.</li>
+        <li><b>Out of scope by design.</b> Interest, yield and lending products, liquid staking, tokenized securities, treasuries and credit, wagering and prediction markets, leveraged derivatives, insurance, meme tokens and meme launchpads are removed before any number is computed. SOL, wrapped SOL and stablecoins are not sectors.</li>
+      </ul>
+      <ul class="muted">
+        <li><b>Rotation.</b> RS = sector index ÷ benchmark index (5-day mean). Ratio = 100 × RS ÷ its 20-day mean; momentum = 100 × ratio ÷ ratio 5 days earlier.</li>
+        <li><b>Breadth.</b> Share of constituents above their 20-day average price.</li>
+        <li><b>Narrative.</b> Solana sector 24h change minus the all-chain Coingecko category (<code>/coins/categories</code>), plus hits in <code>/search/trending</code>.</li>
+        <li><b>Concentration.</b> Effective number of tokens = 1 ÷ Herfindahl index of market caps.</li>
+      </ul>
+    </div>
+    <div id="sources" class="sources"></div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <a href="https://www.coingecko.com/en/api" target="_blank" rel="noopener" class="cg">Data provided by <b>CoinGecko</b></a>
+    <span>Informational only, not financial advice.</span>
+    <a href="https://github.com/alqaqitark-eng/sector-compass" target="_blank" rel="noopener">Source on GitHub ↗</a>
+  </div>
+</footer>
+<div id="tip" class="tip" role="tooltip"></div>
+<script src="app.js?v=101"></script>
+</body>
+</html>

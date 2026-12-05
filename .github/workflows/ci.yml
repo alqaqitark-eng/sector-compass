@@ -1,0 +1,28 @@
+name: ci
+on:
+  push: { branches: [main] }
+  pull_request: {}
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - uses: actions/setup-node@v4
+        with: { node-version: "20" }
+      - name: Unit tests (offline fixtures, no API key)
+        run: python -m unittest discover -s tests -t . -v
+      - name: Front-end syntax
+        run: node --check docs/app.js
+      - name: Snapshot schema check
+        run: |
+          python - <<'PY'
+          import json
+          d = json.load(open("docs/data/latest.json"))
+          assert d["schema"] == 2 and d["sectors"], "empty snapshot"
+          for s in d["sectors"]:
+              for k in ("share", "signals", "history", "score"):
+                  assert k in s, (s["name"], k)
+          print("snapshot ok:", d["generated_at"], len(d["sectors"]), "sectors")
+          PY

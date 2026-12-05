@@ -1,64 +1,143 @@
+<div align="center">
+
 # Solana Sector Compass
 
-**Which Solana sectors are gaining market share, and is the move real or one token?**
-Sector Compass is a daily snapshot and a small static web app. It shows the market-cap share of six Solana sectors now, 7 days ago and 30 days ago, relative strength against the whole set, breadth and concentration warnings, and a plain-English note written only from the numbers on the page. A wallet check shows the sector mix of any Solana address.
+**Where is money rotating on Solana, and is the move real?**
 
-Built for the **Long Tail** hackathon (Coingecko API x Superteam), track **Analytics, Data & Media**. Everything here was written after 1 Dec 2026; this is a new project.
+Daily sector rotation, momentum, breadth, narrative and concentration signals for Solana-only tokens, built on Coingecko API.
 
-## Why it is useful
-Sector charts usually show one number per sector. The questions people actually ask are different: *Is AI taking share from DePIN? Is a sector up because everything in it is up, or because one token is?* Sector Compass answers those with three extra columns next to every sector: share shift in points, breadth (how many tokens rose) and the biggest token's share of the sector. The weekly note flags the cases where a headline number is driven by a single token.
+[**Live demo**](https://alqaqitark-eng.github.io/sector-compass/) · [Today's Markdown report](docs/data/report.md) · [Snapshot JSON](docs/data/latest.json) · [Demo video](https://alqaqitark-eng.github.io/sector-compass/media/sector-compass-demo.mp4)
+
+[![ci](https://github.com/alqaqitark-eng/sector-compass/actions/workflows/ci.yml/badge.svg)](https://github.com/alqaqitark-eng/sector-compass/actions/workflows/ci.yml)
+[![daily snapshot](https://github.com/alqaqitark-eng/sector-compass/actions/workflows/daily.yml/badge.svg)](https://github.com/alqaqitark-eng/sector-compass/actions/workflows/daily.yml)
+![python](https://img.shields.io/badge/python-3.9%2B%20stdlib%20only-3776ab)
+![license](https://img.shields.io/badge/license-MIT-green)
+
+<img src="screenshots/hero.gif" alt="Sector Compass walkthrough" width="900">
+
+</div>
+
+Built for **Long Tail** (Coingecko API x Superteam), track **Analytics, Data & Media**. New project, all code written from 1 Dec 2026.
+
+## Judge it in 60 seconds
+1. Open the [live demo](https://alqaqitark-eng.github.io/sector-compass/). The badge top-right shows how fresh the snapshot is.
+2. Read **Today's read**: five sentences, each filled from a number on the page, each with a one-line *why it matters*.
+3. Look at the **Signal board**: six sectors × five signals (rotation, momentum, breadth, narrative, concentration), +1/0/−1, summed into a score. Hover a header for the rule.
+4. The **Relative rotation** chart shows which sectors lead, weaken, lag or improve against the Solana benchmark, with 30-day tails.
+5. Run it yourself: `make test` (offline, 18 tests) and `make build && make serve` (works without a key).
+
+## The problem
+Sector dashboards show one number per sector: market cap and a percentage change. That hides the three things people actually need before they act on a "sector is pumping" headline:
+- **Is it rotation or just the market?** Everything falls together in a sell-off; what matters is who *loses less* and is gaining share.
+- **Is the turn starting or ending?** Returns tell you what happened. Momentum of relative strength tells you what is changing.
+- **Is it a sector or one token?** Many Solana "sectors" are one or two tokens. A sector number driven by one token is a token number with a sector label.
+
+## The solution
+| Signal | What it measures | Why it matters | Rule (+1 / −1) |
+|---|---|---|---|
+| **Rotation** | 30-day change in a sector's share of the benchmark, from real daily market caps | Removes the market-wide move | ≥ +0.5 pts / ≤ −0.5 pts |
+| **Momentum** | Relative-rotation quadrant: RS ratio vs its 20-day mean, and its 5-day change | Catches turns early (Improving → Leading) | Leading or Improving / Lagging |
+| **Breadth** | % of constituents above their 20-day average price | Broad moves last longer than one-token moves | ≥ 60% / ≤ 30% |
+| **Narrative** | Solana sector 24h vs the same Coingecko category on all chains, plus `/search/trending` hits | Separates a Solana-specific story from a global narrative | ≥ +1 pt or trending / ≤ −1 pt |
+| **Concentration** | Effective number of tokens = 1 / Herfindahl index | Flags sectors that are really one token | ≥ 4 / ≤ 2 |
+
+The note generator (`compass/report.py`) writes the daily read from these fields only; nothing is free text, so nothing can be invented.
+
+## Architecture
+```mermaid
+flowchart LR
+  subgraph CG[Coingecko API]
+    L["/coins/list?include_platform=true"]
+    M["/coins/markets?category=…"]
+    C["/coins/categories"]
+    T["/search/trending"]
+    H["/coins/{id}/market_chart"]
+  end
+  subgraph PY[compass · Python stdlib]
+    CL[client.py<br/>disk cache · pacing · retry/backoff]
+    B[build.py<br/>scope rules · universe · sectors]
+    MX[metrics.py<br/>pure functions, unit-tested]
+    R[report.py<br/>note + Markdown]
+  end
+  subgraph OUT[docs/data · GitHub Pages]
+    J[latest.json]
+    N[note.json]
+    MD[report.md]
+    HI[history.json]
+  end
+  CG --> CL --> B --> MX --> R
+  B --> J
+  R --> N & MD
+  B --> HI
+  J & N --> UI[docs/ static app<br/>SVG charts · wallet check]
+  RPC[(Solana JSON-RPC<br/>getTokenAccountsByOwner)] --> UI
+  GA[GitHub Actions<br/>daily cron] -. runs .-> B
+```
+
+- **Static first.** The site is plain HTML/CSS/JS in `docs/` with no build step; GitHub Pages serves it, and a daily GitHub Actions job refreshes `docs/data`.
+- **Failure-safe.** Outputs are written atomically. If a required source fails the previous snapshot stays live; optional sources (categories, trending, single charts) degrade to `n/a` and are listed in `sources` on the page.
+- **Polite to the API.** Responses are cached on disk (6 h), calls are paced (0.25 s with a key, 6 s without), and 429/5xx are retried with exponential backoff.
 
 ## How Coingecko API is used
-Coingecko is the only market data source; the page cannot render without it.
-
-| Endpoint | Use |
+| Endpoint | Purpose |
 |---|---|
-| `GET /coins/list?include_platform=true` | Finds which coins have a native Solana mint (`platforms.solana`). Only those enter the set; the mint powers Solscan links and wallet matching. |
-| `GET /coins/markets?category=solana-ecosystem&price_change_percentage=24h,7d,30d` | The universe: price, market cap, volume and 24h/7d/30d change. |
-| `GET /coins/markets?category=<sector category>` | Sector membership: `artificial-intelligence`, `ai-agents`, `ai-applications`, `depin`, `payment-solutions`, `gaming`, `on-chain-gaming`, `infrastructure`, `oracle`, `privacy`, `socialfi`, `decentralized-social-media-desoc`. |
-| `GET /coins/markets?category=<excluded category>` and `stablecoins` | Finds tokens to remove (see Scope) and the stablecoin "cash layer". |
+| `GET /coins/list?include_platform=true` | Solana mint for every coin; the Solana-only filter (Solana is the only listed platform). |
+| `GET /coins/markets?category=solana-ecosystem&price_change_percentage=24h,7d,30d` | Universe: price, market cap, volume, 24h/7d/30d change. |
+| `GET /coins/markets?category=<sector>` | Sector membership: `artificial-intelligence`, `ai-agents`, `ai-applications`, `depin`, `payment-solutions`, `gaming`, `on-chain-gaming`, `infrastructure`, `oracle`, `privacy`, `socialfi`, `decentralized-social-media-desoc`. |
+| `GET /coins/markets?category=<excluded>` and `stablecoins` | Tokens removed by the scope rules. |
+| `GET /coins/{id}/market_chart?days=120&interval=daily` | Daily market caps and prices of each sector's top constituents: chain-linked sector indices, share history, relative rotation, breadth. |
+| `GET /coins/categories` | All-chain category 24h change for the narrative comparison. |
+| `GET /search/trending` | Attention signal: tracked tokens currently trending. |
 
-Derived numbers: sector share, market-cap weighted return, excess return against the set, breadth, concentration, volume-to-cap. The estimate of past market cap is `cap / (1 + price change)`, documented on the page; `data/history.json` accumulates real daily records so the estimate is replaced by a measured value as days pass.
-Attribution: the page footer links "Data provided by CoinGecko" to coingecko.com/en/api.
+Coingecko attribution ("Data provided by CoinGecko") is in the page footer and in every report. Works with the public API, a Demo key or a Pro/Analyst key (`COINGECKO_PLAN=pro`).
 
 ## How Solana is used
-- The universe is Solana-native: a token needs a Solana mint address in Coingecko's platform data. Each token links to Solscan by mint.
-- **Wallet check:** the page calls `getTokenAccountsByOwner` (SPL Token and Token-2022) over a Solana JSON-RPC endpoint for a pasted address, or for the address returned by `window.solana.connect()` (Phantom or any compatible wallet). It matches mints against the snapshot and prices them with the snapshot's Coingecko prices. Read-only: nothing is signed, no transaction is created, no backend is involved.
-- The public RPC (`api.mainnet-beta.solana.com`) rate-limits browsers; paste your own RPC URL in the "RPC endpoint" box if it answers 403/429.
+- **Solana-native universe.** A token qualifies only if Coingecko lists a Solana mint and no other platform. Every token links to Solscan by mint.
+- **Wallet check.** Paste an address or connect a wallet (`window.solana.connect()`, Phantom-compatible). The page calls Solana JSON-RPC `getTokenAccountsByOwner` for SPL Token and Token-2022, matches mints to the snapshot and shows the wallet's sector mix, priced with Coingecko data. Read-only: no signature, no transaction, no backend. A custom RPC URL can be set because the public endpoint rate-limits browsers.
 
-## Scope and what is left out on purpose
-**Solana-only view.** A token must list Solana as its *only* platform in `/coins/list?include_platform=true`. Multi-chain tokens (LINK, INJ, APE and similar) keep most of their supply on other chains, so their global market cap would overstate Solana. `SOLANA_ONLY=0` includes them.
-
-The pipeline removes tokens in Coingecko categories for interest/yield and lending products, liquid staking, tokenized stocks, funds, treasuries and credit, wagering and prediction markets, leveraged derivatives, insurance, meme tokens and meme launchpads (`EXCLUDED` in `pipeline/fetch_snapshot.py`). SOL, wrapped SOL and stablecoins are not counted as sectors. No number on the page includes them. This is a deliberate editorial choice: the app tracks productive sectors, not speculation or interest products.
+## Scope: what is left out on purpose
+Before any number is computed, the pipeline removes tokens in Coingecko categories for interest/yield and lending, liquid staking, tokenized stocks, funds, treasuries and credit, wagering and prediction markets, leveraged derivatives, insurance, meme tokens and meme launchpads (`EXCLUDED` and `EXCLUDED_IDS` in `compass/config.py`). SOL, wrapped SOL and stablecoins are not sectors. The app tracks productive sectors; it has no trading, lending or yield features.
 
 ## Run it
 ```bash
-git clone <this repo> && cd sector-compass
-cp .env.example .env          # add your Coingecko key; without one it runs slowly on the public API
-./pipeline/build_site.sh      # fetch -> data/latest.json, history.json, note.json -> web/data
-python3 -m http.server -d web 8080   # open http://localhost:8080
+git clone https://github.com/alqaqitark-eng/sector-compass && cd sector-compass
+make test                    # 18 offline tests, no network, no key
+cp .env.example .env         # optional: add a Coingecko key, then: set -a; . ./.env; set +a
+make build                   # writes docs/data/{latest.json,note.json,report.md,history.json}
+make serve                   # http://localhost:8080
 ```
-Python 3.9+ and nothing else (standard library). The web app is plain HTML/CSS/JS with no build step.
-Without a key a full run takes about 10 minutes (the public API allows few calls per minute; responses are cached in `.cache/` for 6 hours). With a key the pause between calls drops to 0.25 s.
-A GitHub Actions workflow (`.github/workflows/daily.yml`, untested until the repo is pushed) refreshes the snapshot daily; add `COINGECKO_API_KEY` as a repository secret.
+Python 3.9+ standard library only. Without a key a cold build takes roughly 15 minutes because of public-API pacing; cached rebuilds take seconds. With a key, set `CG_PAUSE` lower if your plan allows.
 
-## Files
+## Project layout
 ```
-pipeline/fetch_snapshot.py   Coingecko -> data/latest.json + data/history.json
-pipeline/weekly_note.py      numbers -> data/note.json (every sentence built from a field in latest.json)
-pipeline/build_site.sh       both steps + copy into web/data
-web/                         static page (index.html, app.js, style.css)
-data/                        latest snapshot, history, note
+compass/config.py    sectors, scope rules, settings from env
+compass/client.py    HTTP client: cache, pacing, retry, call accounting
+compass/build.py     collect -> compute -> write (atomic)
+compass/metrics.py   pure metric functions (aggregate, chain index, RRG, breadth, signals)
+compass/report.py    daily read + Markdown report
+docs/                static site served by GitHub Pages (+ docs/data snapshot)
+tests/               unittest suite with synthetic Coingecko-shaped fixtures
+.github/workflows/   ci.yml (tests, JS check, schema) · daily.yml (refresh snapshot)
 ```
+
+## Demo video
+[Watch the 2:21 walkthrough](https://alqaqitark-eng.github.io/sector-compass/media/sector-compass-demo.mp4) (1080p, on-screen captions, no audio). File: `docs/media/sector-compass-demo.mp4`.
 
 ## Screenshots
-![Sector shares](screenshots/shares.png)
-![Relative strength and care table](screenshots/strength.png)
-![Care table](screenshots/care.png)
+| Signal board | Relative rotation | Sector trend |
+|---|---|---|
+| ![board](screenshots/board.png) | ![rrg](screenshots/rotation.png) | ![trend](screenshots/trend.png) |
 
 ## Limits
-- Past market cap is an estimate until `history.json` has real days; supply changes are ignored in that estimate.
-- Sector membership is Coingecko's classification; a token in two sectors counts in both.
-- Not financial advice.
+- History uses each sector's top constituents (coverage is shown per sector), not every token.
+- "7/30 days ago" share bars are estimated from price change; rotation and momentum use real daily caps.
+- Sector membership is Coingecko's classification. Not financial advice.
 
-MIT licensed.
+## Roadmap
+- [ ] Weekly X thread and newsletter generated from `report.md`.
+- [ ] Onchain liquidity per sector from Coingecko onchain endpoints (`/onchain/networks/solana/tokens/multi`) with a key.
+- [ ] Embeddable sector widgets (`<iframe>` per sector) for writers.
+- [ ] Alerts when a sector changes quadrant (RSS / Telegram).
+- [ ] Longer history (365 days) and per-sector backfill beyond top constituents.
+
+MIT licensed. Data provided by CoinGecko.
