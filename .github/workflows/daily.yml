@@ -1,0 +1,23 @@
+name: daily-snapshot
+on:
+  schedule: [{ cron: "15 6 * * *" }]
+  workflow_dispatch: {}
+permissions:
+  contents: write
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build snapshot
+        env:
+          COINGECKO_API_KEY: ${{ secrets.COINGECKO_API_KEY }}
+          COINGECKO_PLAN: pro
+        run: ./pipeline/build_site.sh
+      - name: Commit data
+        run: |
+          git config user.name "sector-compass-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data web/data
+          git diff --cached --quiet || git commit -m "snapshot $(date -u +%F)"
+          git push
