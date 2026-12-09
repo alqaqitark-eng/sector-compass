@@ -1,9 +1,9 @@
 {
- "generated_at": "2026-12-08T06:21:52+00:00",
+ "generated_at": "2026-12-09T06:22:00+00:00",
  "items": [
   {
    "kind": "headline",
-   "text": "131 Solana-only tokens in six sectors, worth $1.7B. The set moved -13.1% in 7 days and -29.7% in 30 days; SOL moved -19.2% in 7 days."
+   "text": "132 Solana-only tokens in six sectors, worth $1.7B. The set moved -12.8% in 7 days and -27.2% in 30 days; SOL moved -17.7% in 7 days."
   },
   {
    "kind": "momentum",
@@ -12,17 +12,17 @@
   },
   {
    "kind": "rotation",
-   "text": "Over 30 days Gaming gained the most share (+4.10 pts, index +5.0%) and AI & agents lost the most (-6.70 pts, index -43.4%).",
+   "text": "Over 30 days Payments gained the most share (+9.94 pts, index -10.5%) and DePIN lost the most (-10.62 pts, index -36.2%).",
    "why": "Share separates money moving between sectors from the whole market rising or falling."
   },
   {
    "kind": "breadth",
-   "text": "Breadth: 38% of AI & agents constituents trade above their 20-day average, against 12% in Infrastructure.",
+   "text": "Breadth: 43% of Gaming constituents trade above their 20-day average, against 0% in Infrastructure.",
    "why": "A move carried by most tokens lasts longer than one carried by a single name."
   },
   {
    "kind": "narrative",
-   "text": "Narrative: over 24h Solana's AI & agents did +3.30 pts better than Artificial Intelligence (AI) on all chains; Solana's Payments did -2.15 pts against its all-chain category. No tracked token is in Coingecko's trending list right now.",
+   "text": "Narrative: over 24h Solana's Infrastructure did +5.68 pts better than Infrastructure on all chains; Solana's Social & creators did -5.17 pts against its all-chain category. No tracked token is in Coingecko's trending list right now.",
    "why": "Compares Solana's sector with the same sector on every chain, plus Coingecko trending searches."
   },
   {
@@ -32,16 +32,16 @@
   },
   {
    "kind": "board",
-   "text": "Signal board (rotation, momentum, breadth, narrative, concentration; +1 green, -1 red): Gaming +0, Payments +0, Infrastructure +0, Social & creators +0, AI & agents -1, DePIN -2."
+   "text": "Signal board (rotation, momentum, breadth, narrative, concentration; +1 green, -1 red): Gaming +2, Payments +0, Social & creators +0, Infrastructure +0, AI & agents -1, DePIN -3."
   }
  ],
  "paragraphs": [
-  "131 Solana-only tokens in six sectors, worth $1.7B. The set moved -13.1% in 7 days and -29.7% in 30 days; SOL moved -19.2% in 7 days.",
+  "132 Solana-only tokens in six sectors, worth $1.7B. The set moved -12.8% in 7 days and -27.2% in 30 days; SOL moved -17.7% in 7 days.",
   "Relative rotation against the Solana benchmark: leading: Payments, Gaming, Social & creators; improving: Infrastructure; lagging: DePIN, AI & agents.",
-  "Over 30 days Gaming gained the most share (+4.10 pts, index +5.0%) and AI & agents lost the most (-6.70 pts, index -43.4%).",
-  "Breadth: 38% of AI & agents constituents trade above their 20-day average, against 12% in Infrastructure.",
-  "Narrative: over 24h Solana's AI & agents did +3.30 pts better than Artificial Intelligence (AI) on all chains; Solana's Payments did -2.15 pts against its all-chain category. No tracked token is in Coingecko's trending list right now.",
+  "Over 30 days Payments gained the most share (+9.94 pts, index -10.5%) and DePIN lost the most (-10.62 pts, index -36.2%).",
+  "Breadth: 43% of Gaming constituents trade above their 20-day average, against 0% in Infrastructure.",
+  "Narrative: over 24h Solana's Infrastructure did +5.68 pts better than Infrastructure on all chains; Solana's Social & creators did -5.17 pts against its all-chain category. No tracked token is in Coingecko's trending list right now.",
   "Concentration: Social & creators behaves like 1.1 tokens (SWOP is 96%). Treat these sector numbers as single-token numbers.",
-  "Signal board (rotation, momentum, breadth, narrative, concentration; +1 green, -1 red): Gaming +0, Payments +0, Infrastructure +0, Social & creators +0, AI & agents -1, DePIN -2."
+  "Signal board (rotation, momentum, breadth, narrative, concentration; +1 green, -1 red): Gaming +2, Payments +0, Social & creators +0, Infrastructure +0, AI & agents -1, DePIN -3."
  ]
 }
