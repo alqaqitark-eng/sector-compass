@@ -1,28 +1,28 @@
 {
- "generated_at": "2026-12-12T06:21:58+00:00",
+ "generated_at": "2026-12-13T06:21:54+00:00",
  "items": [
   {
    "kind": "headline",
-   "text": "128 Solana-only tokens in six sectors, worth $1.7B. The set moved +8.7% in 7 days and -22.7% in 30 days; SOL moved +3.1% in 7 days."
+   "text": "130 Solana-only tokens in six sectors, worth $1.7B. The set moved +7.8% in 7 days and -19.8% in 30 days; SOL moved -2.3% in 7 days."
   },
   {
    "kind": "momentum",
-   "text": "Relative rotation against the Solana benchmark: leading: Social & creators; improving: AI & agents, Infrastructure; weakening: Payments, Gaming; lagging: DePIN.",
+   "text": "Relative rotation against the Solana benchmark: improving: DePIN, AI & agents, Infrastructure; weakening: Payments, Gaming, Social & creators.",
    "why": "Relative rotation catches turns early: 'Improving' sectors are still behind but closing the gap."
   },
   {
    "kind": "rotation",
-   "text": "Over 30 days Payments gained the most share (+5.17 pts, index -9.7%) and DePIN lost the most (-3.87 pts, index -29.3%).",
+   "text": "Over 30 days Payments gained the most share (+2.84 pts, index -10.0%) and DePIN lost the most (-5.68 pts, index -26.2%).",
    "why": "Share separates money moving between sectors from the whole market rising or falling."
   },
   {
    "kind": "breadth",
-   "text": "Breadth: 38% of AI & agents constituents trade above their 20-day average, against 0% in Infrastructure.",
+   "text": "Breadth: 50% of AI & agents constituents trade above their 20-day average, against 0% in Infrastructure.",
    "why": "A move carried by most tokens lasts longer than one carried by a single name."
   },
   {
    "kind": "narrative",
-   "text": "Narrative: over 24h Solana's Gaming did +41.30 pts better than Gaming (GameFi) on all chains; Solana's Social & creators did -4.96 pts against its all-chain category. No tracked token is in Coingecko's trending list right now.",
+   "text": "Narrative: over 24h Solana's Infrastructure did -2.00 pts better than Infrastructure on all chains; Solana's Gaming did -26.26 pts against its all-chain category. No tracked token is in Coingecko's trending list right now.",
    "why": "Compares Solana's sector with the same sector on every chain, plus Coingecko trending searches."
   },
   {
@@ -32,16 +32,16 @@
   },
   {
    "kind": "board",
-   "text": "Signal board (rotation, momentum, breadth, narrative, concentration; +1 green, -1 red): AI & agents +1, Payments +0, Social & creators -1, Gaming -1, Infrastructure -1, DePIN -2."
+   "text": "Signal board (rotation, momentum, breadth, narrative, concentration; +1 green, -1 red): Gaming +0, Payments -1, Social & creators -1, AI & agents -1, Infrastructure -2, DePIN -2."
   }
  ],
  "paragraphs": [
-  "128 Solana-only tokens in six sectors, worth $1.7B. The set moved +8.7% in 7 days and -22.7% in 30 days; SOL moved +3.1% in 7 days.",
-  "Relative rotation against the Solana benchmark: leading: Social & creators; improving: AI & agents, Infrastructure; weakening: Payments, Gaming; lagging: DePIN.",
-  "Over 30 days Payments gained the most share (+5.17 pts, index -9.7%) and DePIN lost the most (-3.87 pts, index -29.3%).",
-  "Breadth: 38% of AI & agents constituents trade above their 20-day average, against 0% in Infrastructure.",
-  "Narrative: over 24h Solana's Gaming did +41.30 pts better than Gaming (GameFi) on all chains; Solana's Social & creators did -4.96 pts against its all-chain category. No tracked token is in Coingecko's trending list right now.",
+  "130 Solana-only tokens in six sectors, worth $1.7B. The set moved +7.8% in 7 days and -19.8% in 30 days; SOL moved -2.3% in 7 days.",
+  "Relative rotation against the Solana benchmark: improving: DePIN, AI & agents, Infrastructure; weakening: Payments, Gaming, Social & creators.",
+  "Over 30 days Payments gained the most share (+2.84 pts, index -10.0%) and DePIN lost the most (-5.68 pts, index -26.2%).",
+  "Breadth: 50% of AI & agents constituents trade above their 20-day average, against 0% in Infrastructure.",
+  "Narrative: over 24h Solana's Infrastructure did -2.00 pts better than Infrastructure on all chains; Solana's Gaming did -26.26 pts against its all-chain category. No tracked token is in Coingecko's trending list right now.",
   "Concentration: Social & creators behaves like 1.1 tokens (SWOP is 96%). Treat these sector numbers as single-token numbers.",
-  "Signal board (rotation, momentum, breadth, narrative, concentration; +1 green, -1 red): AI & agents +1, Payments +0, Social & creators -1, Gaming -1, Infrastructure -1, DePIN -2."
+  "Signal board (rotation, momentum, breadth, narrative, concentration; +1 green, -1 red): Gaming +0, Payments -1, Social & creators -1, AI & agents -1, Infrastructure -2, DePIN -2."
  ]
 }
