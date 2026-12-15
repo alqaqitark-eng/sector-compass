@@ -1,9 +1,9 @@
 {
- "generated_at": "2026-12-14T06:21:55+00:00",
+ "generated_at": "2026-12-15T06:22:05+00:00",
  "items": [
   {
    "kind": "headline",
-   "text": "129 Solana-only tokens in six sectors, worth $1.7B. The set moved +1.4% in 7 days and -20.4% in 30 days; SOL moved -5.7% in 7 days."
+   "text": "129 Solana-only tokens in six sectors, worth $1.7B. The set moved -2.6% in 7 days and -19.9% in 30 days; SOL moved -6.6% in 7 days."
   },
   {
    "kind": "momentum",
@@ -12,17 +12,17 @@
   },
   {
    "kind": "rotation",
-   "text": "Over 30 days Payments gained the most share (+2.89 pts, index -11.1%) and DePIN lost the most (-4.59 pts, index -25.4%).",
+   "text": "Over 30 days Gaming gained the most share (+1.77 pts, index +0.9%) and DePIN lost the most (-4.89 pts, index -25.2%).",
    "why": "Share separates money moving between sectors from the whole market rising or falling."
   },
   {
    "kind": "breadth",
-   "text": "Breadth: 38% of AI & agents constituents trade above their 20-day average, against 0% in Infrastructure.",
+   "text": "Breadth: 50% of AI & agents constituents trade above their 20-day average, against 0% in Infrastructure.",
    "why": "A move carried by most tokens lasts longer than one carried by a single name."
   },
   {
    "kind": "narrative",
-   "text": "Narrative: over 24h Solana's Gaming did +31.04 pts better than Gaming (GameFi) on all chains; Solana's DePIN did -2.16 pts against its all-chain category. No tracked token is in Coingecko's trending list right now.",
+   "text": "Narrative: over 24h Solana's Gaming did +2.23 pts better than Gaming (GameFi) on all chains; Solana's Infrastructure did -1.78 pts against its all-chain category. Trending on Coingecko now: DePIN (GRASS); AI & agents (GRASS).",
    "why": "Compares Solana's sector with the same sector on every chain, plus Coingecko trending searches."
   },
   {
@@ -32,16 +32,16 @@
   },
   {
    "kind": "board",
-   "text": "Signal board (rotation, momentum, breadth, narrative, concentration; +1 green, -1 red): Payments +1, Gaming +0, Social & creators -1, AI & agents -1, Infrastructure -2, DePIN -2."
+   "text": "Signal board (rotation, momentum, breadth, narrative, concentration; +1 green, -1 red): AI & agents +1, Gaming +0, Payments +0, DePIN +0, Social & creators -2, Infrastructure -2."
   }
  ],
  "paragraphs": [
-  "129 Solana-only tokens in six sectors, worth $1.7B. The set moved +1.4% in 7 days and -20.4% in 30 days; SOL moved -5.7% in 7 days.",
+  "129 Solana-only tokens in six sectors, worth $1.7B. The set moved -2.6% in 7 days and -19.9% in 30 days; SOL moved -6.6% in 7 days.",
   "Relative rotation against the Solana benchmark: leading: AI & agents; improving: DePIN, Infrastructure; weakening: Payments, Social & creators; lagging: Gaming.",
-  "Over 30 days Payments gained the most share (+2.89 pts, index -11.1%) and DePIN lost the most (-4.59 pts, index -25.4%).",
-  "Breadth: 38% of AI & agents constituents trade above their 20-day average, against 0% in Infrastructure.",
-  "Narrative: over 24h Solana's Gaming did +31.04 pts better than Gaming (GameFi) on all chains; Solana's DePIN did -2.16 pts against its all-chain category. No tracked token is in Coingecko's trending list right now.",
+  "Over 30 days Gaming gained the most share (+1.77 pts, index +0.9%) and DePIN lost the most (-4.89 pts, index -25.2%).",
+  "Breadth: 50% of AI & agents constituents trade above their 20-day average, against 0% in Infrastructure.",
+  "Narrative: over 24h Solana's Gaming did +2.23 pts better than Gaming (GameFi) on all chains; Solana's Infrastructure did -1.78 pts against its all-chain category. Trending on Coingecko now: DePIN (GRASS); AI & agents (GRASS).",
   "Concentration: Social & creators behaves like 1.1 tokens (SWOP is 96%). Treat these sector numbers as single-token numbers.",
-  "Signal board (rotation, momentum, breadth, narrative, concentration; +1 green, -1 red): Payments +1, Gaming +0, Social & creators -1, AI & agents -1, Infrastructure -2, DePIN -2."
+  "Signal board (rotation, momentum, breadth, narrative, concentration; +1 green, -1 red): AI & agents +1, Gaming +0, Payments +0, DePIN +0, Social & creators -2, Infrastructure -2."
  ]
 }
