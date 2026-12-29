@@ -1,28 +1,28 @@
 {
- "generated_at": "2026-12-28T06:21:46+00:00",
+ "generated_at": "2026-12-29T06:21:52+00:00",
  "items": [
   {
    "kind": "headline",
-   "text": "136 Solana-only tokens in six sectors, worth $1.7B. The set moved -1.2% in 7 days and -13.3% in 30 days; SOL moved +0.4% in 7 days."
+   "text": "134 Solana-only tokens in six sectors, worth $1.7B. The set moved +1.3% in 7 days and -8.1% in 30 days; SOL moved +3.6% in 7 days."
   },
   {
    "kind": "momentum",
-   "text": "Relative rotation against the Solana benchmark: leading: DePIN, AI & agents, Infrastructure; weakening: Payments; lagging: Gaming, Social & creators.",
+   "text": "Relative rotation against the Solana benchmark: leading: DePIN, Infrastructure; weakening: AI & agents, Payments; lagging: Gaming, Social & creators.",
    "why": "Relative rotation catches turns early: 'Improving' sectors are still behind but closing the gap."
   },
   {
    "kind": "rotation",
-   "text": "Over 30 days AI & agents gained the most share (+1.45 pts, index -15.7%) and Social & creators lost the most (-5.69 pts, index -5.0%).",
+   "text": "Over 30 days Payments gained the most share (+2.31 pts, index -9.2%) and DePIN lost the most (-1.44 pts, index -16.9%).",
    "why": "Share separates money moving between sectors from the whole market rising or falling."
   },
   {
    "kind": "breadth",
-   "text": "Breadth: 67% of Social & creators constituents trade above their 20-day average, against 38% in Payments.",
+   "text": "Breadth: 50% of AI & agents constituents trade above their 20-day average, against 12% in Payments.",
    "why": "A move carried by most tokens lasts longer than one carried by a single name."
   },
   {
    "kind": "narrative",
-   "text": "Narrative: over 24h Solana's Payments did +1.81 pts better than Payment Solutions on all chains; Solana's Infrastructure did -1.85 pts against its all-chain category. No tracked token is in Coingecko's trending list right now.",
+   "text": "Narrative: over 24h Solana's DePIN did +1.10 pts better than DePIN on all chains; Solana's Social & creators did -11.01 pts against its all-chain category. Trending on Coingecko now: DePIN (GRASS); AI & agents (GRASS).",
    "why": "Compares Solana's sector with the same sector on every chain, plus Coingecko trending searches."
   },
   {
@@ -32,16 +32,16 @@
   },
   {
    "kind": "board",
-   "text": "Signal board (rotation, momentum, breadth, narrative, concentration; +1 green, -1 red): DePIN +3, AI & agents +2, Infrastructure +1, Gaming +0, Payments +0, Social & creators -3."
+   "text": "Signal board (rotation, momentum, breadth, narrative, concentration; +1 green, -1 red): AI & agents +1, DePIN +1, Payments +0, Infrastructure -1, Gaming -1, Social & creators -3."
   }
  ],
  "paragraphs": [
-  "136 Solana-only tokens in six sectors, worth $1.7B. The set moved -1.2% in 7 days and -13.3% in 30 days; SOL moved +0.4% in 7 days.",
-  "Relative rotation against the Solana benchmark: leading: DePIN, AI & agents, Infrastructure; weakening: Payments; lagging: Gaming, Social & creators.",
-  "Over 30 days AI & agents gained the most share (+1.45 pts, index -15.7%) and Social & creators lost the most (-5.69 pts, index -5.0%).",
-  "Breadth: 67% of Social & creators constituents trade above their 20-day average, against 38% in Payments.",
-  "Narrative: over 24h Solana's Payments did +1.81 pts better than Payment Solutions on all chains; Solana's Infrastructure did -1.85 pts against its all-chain category. No tracked token is in Coingecko's trending list right now.",
+  "134 Solana-only tokens in six sectors, worth $1.7B. The set moved +1.3% in 7 days and -8.1% in 30 days; SOL moved +3.6% in 7 days.",
+  "Relative rotation against the Solana benchmark: leading: DePIN, Infrastructure; weakening: AI & agents, Payments; lagging: Gaming, Social & creators.",
+  "Over 30 days Payments gained the most share (+2.31 pts, index -9.2%) and DePIN lost the most (-1.44 pts, index -16.9%).",
+  "Breadth: 50% of AI & agents constituents trade above their 20-day average, against 12% in Payments.",
+  "Narrative: over 24h Solana's DePIN did +1.10 pts better than DePIN on all chains; Solana's Social & creators did -11.01 pts against its all-chain category. Trending on Coingecko now: DePIN (GRASS); AI & agents (GRASS).",
   "Concentration: Social & creators behaves like 1.1 tokens (SWOP is 96%). Treat these sector numbers as single-token numbers.",
-  "Signal board (rotation, momentum, breadth, narrative, concentration; +1 green, -1 red): DePIN +3, AI & agents +2, Infrastructure +1, Gaming +0, Payments +0, Social & creators -3."
+  "Signal board (rotation, momentum, breadth, narrative, concentration; +1 green, -1 red): AI & agents +1, DePIN +1, Payments +0, Infrastructure -1, Gaming -1, Social & creators -3."
  ]
 }
